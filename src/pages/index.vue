@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useSeoMeta } from 'nuxt/app';
 import { mockData } from '@/shared/api/mockData';
+import { useCartStore } from '@/entities/cart/model/cart.store';
 
 const className = 'catalog-page';
 const mockProducts = mockData;
+const cartStore = useCartStore();
 
 useSeoMeta({
   title: 'Каталог товаров - Магазин',
@@ -20,7 +22,14 @@ useSeoMeta({
         </div>
 
         <div :class="`${className}__grid`">
-          <EntityProductCard v-for="product in mockProducts" :key="product.id" :product="product" />
+          <EntityProductCard
+            v-for="product in mockProducts"
+            :key="product.id"
+            :product="product"
+            :cart-item-quantity="cartStore.getItemQuantity(product.id)"
+            @add-to-cart="cartStore.addToCart(product)"
+            @decrement-quantity="cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)"
+          />
         </div>
       </div>
     </main>

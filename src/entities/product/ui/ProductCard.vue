@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import type { Product } from '@/shared/api/mockData';
-import { useCartStore } from '@/entities/cart/model/cart.store';
 
 interface Props {
   product: Product;
+  cartItemQuantity: number;
+}
+
+interface Emits {
+  (e: 'add-to-cart'): void;
+  (e: 'decrement-quantity'): void;
 }
 
 const props = defineProps<Props>();
+const emit = defineEmits<Emits>();
 const className = 'product-card';
-const cartStore = useCartStore();
 
 const handleAddToCart = () => {
-  cartStore.addToCart(props.product);
+  emit('add-to-cart');
+};
+
+const handleDecrement = () => {
+  emit('decrement-quantity');
 };
 </script>
 
@@ -28,16 +37,16 @@ const handleAddToCart = () => {
         <button :class="`${className}__button`" @click="handleAddToCart">
           В корзину
           <span
-            v-if="cartStore.getItemQuantity(product.id) > 0"
+            v-if="cartItemQuantity > 0"
             :class="`${className}__button-count`"
           >
-            {{ cartStore.getItemQuantity(product.id) }}
+            {{ cartItemQuantity }}
           </span>
         </button>
         <button
-          v-if="cartStore.getItemQuantity(product.id) > 0"
+          v-if="cartItemQuantity > 0"
           :class="`${className}__button`"
-          @click="cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)"
+          @click="handleDecrement"
         >
           −
         </button>

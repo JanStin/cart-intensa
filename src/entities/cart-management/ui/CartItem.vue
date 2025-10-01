@@ -1,21 +1,25 @@
 <script setup lang="ts">
-import { useCartStore } from '@/entities/cart/model/cart.store';
 import type { CartItem } from '@/shared/api/mockData';
 
 interface Props {
   item: CartItem;
 }
 
+interface Emits {
+  (e: 'quantity-change', quantity: number): void;
+  (e: 'remove'): void;
+}
+
 const props = defineProps<Props>();
+const emit = defineEmits<Emits>();
 const className = 'cart-item';
-const cartStore = useCartStore();
 
 const handleQuantityChange = (newQuantity: number) => {
-  cartStore.updateQuantity(props.item.product.id, newQuantity);
+  emit('quantity-change', newQuantity);
 };
 
 const handleRemove = () => {
-  cartStore.removeFromCart(props.item.product.id);
+  emit('remove');
 };
 </script>
 

@@ -14,6 +14,20 @@ useSeoMeta({
 onMounted(() => {
   cartStore.loadFromLocalStorage();
 });
+
+const handleQuantityChange = (productId: number, newQuantity: number) => {
+  cartStore.updateQuantity(productId, newQuantity);
+};
+
+const handleRemoveItem = (productId: number) => {
+  cartStore.removeFromCart(productId);
+};
+
+const handleClearCart = () => {
+  if (confirm('Очистить всю корзину?')) {
+    cartStore.clearCart();
+  }
+};
 </script>
 
 <template>
@@ -31,10 +45,20 @@ onMounted(() => {
 
         <div v-else :class="`${className}__content`">
           <div :class="`${className}__items`">
-            <FeatureCartItem v-for="item in cartStore.items" :key="item.product.id" :item="item" />
+            <EntityCartItem
+              v-for="item in cartStore.items"
+              :key="item.product.id"
+              :item="item"
+              @quantity-change="handleQuantityChange(item.product.id, $event)"
+              @remove="handleRemoveItem(item.product.id)"
+            />
           </div>
 
-          <FeatureCartSummary />
+          <EntityCartSummary
+            :total-items="cartStore.totalItems"
+            :total-price="cartStore.totalPrice"
+            @clear-cart="handleClearCart"
+          />
         </div>
       </div>
     </main>
