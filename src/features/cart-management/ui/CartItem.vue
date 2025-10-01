@@ -72,9 +72,12 @@ $class-name: 'cart-item';
   &__image-container {
     flex-shrink: 0;
     overflow: hidden;
-    max-height: 100px;
-    max-width: 100px;
-    object-fit: cover;
+    height: 100px;
+    width: 100px;
+
+    @media screen and (max-width: 520px) {
+      display: none;
+    }
   }
 
   &__image {
@@ -88,10 +91,14 @@ $class-name: 'cart-item';
   }
 
   &__title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
     margin-bottom: 5px;
     color: #333;
+
+    @media screen and (max-width: 520px) {
+      font-size: 16px;
+    }
   }
 
   &__description {
@@ -136,6 +143,11 @@ $class-name: 'cart-item';
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
+    }
+
+    @media screen and (max-width: 520px) {
+      width: 20px;
+      height: 20px;
     }
   }
 
