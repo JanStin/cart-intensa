@@ -28,7 +28,9 @@ useSeoMeta({
             :product="product"
             :cart-item-quantity="cartStore.getItemQuantity(product.id)"
             @add-to-cart="cartStore.addToCart(product)"
-            @decrement-quantity="cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)"
+            @decrement-quantity="
+              cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)
+            "
           />
         </div>
       </div>

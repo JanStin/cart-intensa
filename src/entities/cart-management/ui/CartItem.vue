@@ -10,7 +10,7 @@ interface Emits {
   (e: 'remove'): void;
 }
 
-const props = defineProps<Props>();
+const { item } = defineProps<Props>();
 const emit = defineEmits<Emits>();
 const className = 'cart-item';
 

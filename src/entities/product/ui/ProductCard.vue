@@ -11,7 +11,7 @@ interface Emits {
   (e: 'decrement-quantity'): void;
 }
 
-const props = defineProps<Props>();
+const { product } = defineProps<Props>();
 const emit = defineEmits<Emits>();
 const className = 'product-card';
 
@@ -36,10 +36,7 @@ const handleDecrement = () => {
         <span :class="`${className}__price`">{{ product.price.toLocaleString() }} ₽</span>
         <button :class="`${className}__button`" @click="handleAddToCart">
           В корзину
-          <span
-            v-if="cartItemQuantity > 0"
-            :class="`${className}__button-count`"
-          >
+          <span v-if="cartItemQuantity > 0" :class="`${className}__button-count`">
             {{ cartItemQuantity }}
           </span>
         </button>
