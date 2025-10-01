@@ -6,11 +6,11 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    files: ['app/**/*.{js,ts,vue}'],
+    files: ['src/**/*.{js,ts,vue}'],
     ignores: [
       '**/*',
-      '!app/',
-      '!app/**/*.{js,ts,vue}'
+      '!src/',
+      '!src/**/*.{js,ts,vue}'
     ]
   },
   {
@@ -22,7 +22,7 @@ export default [
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   {
-    files: ['app/**/*.vue'],
+    files: ['src/**/*.vue'],
     languageOptions: {
       parserOptions: {
         parser: tseslint.parser,
