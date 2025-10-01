@@ -3,7 +3,7 @@ import { useSeoMeta } from 'nuxt/app';
 import { onMounted } from 'vue';
 import { useCartStore } from '@/entities/cart/model/cart.store';
 
-const className = "cart-page";
+const className = 'cart-page';
 const cartStore = useCartStore();
 
 useSeoMeta({
@@ -26,9 +26,7 @@ onMounted(() => {
 
         <div v-if="cartStore.totalItems === 0" :class="`${className}__empty`">
           <h2 :class="`${className}__empty-title`">Корзина пуста</h2>
-          <NuxtLink to="/" :class="`${className}__empty-button`">
-            Перейти в каталог
-          </NuxtLink>
+          <NuxtLink to="/" :class="`${className}__empty-button`"> Перейти в каталог </NuxtLink>
         </div>
 
         <div v-else :class="`${className}__content`">
@@ -44,7 +42,7 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$class-name: "cart-page";
+$class-name: 'cart-page';
 
 .#{$class-name} {
   min-height: 100vh;

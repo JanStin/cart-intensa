@@ -2,7 +2,7 @@
 import { useSeoMeta } from 'nuxt/app';
 import { mockData } from '@/shared/api/mockData';
 
-const className = "catalog-page";
+const className = 'catalog-page';
 const mockProducts = mockData;
 
 useSeoMeta({
@@ -20,11 +20,7 @@ useSeoMeta({
         </div>
 
         <div :class="`${className}__grid`">
-          <EntityProductCard
-            v-for="product in mockProducts"
-            :key="product.id"
-            :product="product"
-          />
+          <EntityProductCard v-for="product in mockProducts" :key="product.id" :product="product" />
         </div>
       </div>
     </main>
@@ -32,7 +28,7 @@ useSeoMeta({
 </template>
 
 <style lang="scss">
-$class-name: "catalog-page";
+$class-name: 'catalog-page';
 
 .#{$class-name} {
   min-height: 100vh;

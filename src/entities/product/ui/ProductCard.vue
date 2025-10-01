@@ -7,7 +7,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const className = "product-card";
+const className = 'product-card';
 const cartStore = useCartStore();
 
 const handleAddToCart = () => {
@@ -18,23 +18,26 @@ const handleAddToCart = () => {
 <template>
   <div :class="className">
     <div :class="`${className}__image-container`">
-      <img :class="`${className}__image`" :src="product.picture" alt="">
+      <img :class="`${className}__image`" :src="product.picture" alt="" />
     </div>
     <div :class="`${className}__content`">
       <h3 :class="`${className}__title`">{{ product.name }}</h3>
       <p :class="`${className}__description`">{{ product.description }}</p>
       <div :class="`${className}__footer`">
         <span :class="`${className}__price`">{{ product.price.toLocaleString() }} ₽</span>
-        <button @click="handleAddToCart" :class="`${className}__button`">
+        <button :class="`${className}__button`" @click="handleAddToCart">
           В корзину
-          <span v-if="cartStore.getItemQuantity(product.id) > 0" :class="`${className}__button-count`">
+          <span
+            v-if="cartStore.getItemQuantity(product.id) > 0"
+            :class="`${className}__button-count`"
+          >
             {{ cartStore.getItemQuantity(product.id) }}
           </span>
         </button>
         <button
           v-if="cartStore.getItemQuantity(product.id) > 0"
-          @click="cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)"
           :class="`${className}__button`"
+          @click="cartStore.updateQuantity(product.id, cartStore.getItemQuantity(product.id) - 1)"
         >
           −
         </button>
@@ -44,7 +47,7 @@ const handleAddToCart = () => {
 </template>
 
 <style lang="scss">
-$class-name: "product-card";
+$class-name: 'product-card';
 
 .#{$class-name} {
   overflow: hidden;

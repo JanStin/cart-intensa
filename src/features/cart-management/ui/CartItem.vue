@@ -7,7 +7,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const className = "cart-item";
+const className = 'cart-item';
 const cartStore = useCartStore();
 
 const handleQuantityChange = (newQuantity: number) => {
@@ -22,7 +22,7 @@ const handleRemove = () => {
 <template>
   <div :class="className">
     <div :class="`${className}__image-container`">
-      <img :class="`${className}__image`" :src="item.product.picture" alt="">
+      <img :class="`${className}__image`" :src="item.product.picture" alt="" />
     </div>
 
     <div :class="`${className}__info`">
@@ -32,12 +32,18 @@ const handleRemove = () => {
 
     <div :class="`${className}__controls`">
       <div :class="`${className}__quantity`">
-        <button @click="handleQuantityChange(item.quantity - 1)" :class="`${className}__quantity-btn`"
-          :disabled="item.quantity <= 1">
+        <button
+          :class="`${className}__quantity-btn`"
+          :disabled="item.quantity <= 1"
+          @click="handleQuantityChange(item.quantity - 1)"
+        >
           −
         </button>
         <span :class="`${className}__quantity-value`">{{ item.quantity }}</span>
-        <button @click="handleQuantityChange(item.quantity + 1)" :class="`${className}__quantity-btn`">
+        <button
+          :class="`${className}__quantity-btn`"
+          @click="handleQuantityChange(item.quantity + 1)"
+        >
           +
         </button>
       </div>
@@ -47,14 +53,12 @@ const handleRemove = () => {
       </div>
     </div>
 
-    <button @click="handleRemove" :class="`${className}__remove`" title="Удалить товар">
-      ×
-    </button>
+    <button :class="`${className}__remove`" title="Удалить товар" @click="handleRemove">×</button>
   </div>
 </template>
 
 <style lang="scss">
-$class-name: "cart-item";
+$class-name: 'cart-item';
 
 .#{$class-name} {
   display: flex;

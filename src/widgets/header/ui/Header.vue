@@ -2,7 +2,7 @@
 import { onMounted } from 'vue';
 import { useCartStore } from '~/entities/cart/model/cart.store';
 
-const className = "header";
+const className = 'header';
 const cartStore = useCartStore();
 
 onMounted(() => {
@@ -13,13 +13,9 @@ onMounted(() => {
 <template>
   <header :class="className">
     <div :class="`${className}__container`">
-      <NuxtLink :to="'/'" :class="`${className}__logo`">
-        Магазин
-      </NuxtLink>
+      <NuxtLink :to="'/'" :class="`${className}__logo`"> Магазин </NuxtLink>
       <nav :class="`${className}__nav`">
-        <NuxtLink :to="'/'" :class="`${className}__link`">
-          Каталог
-        </NuxtLink>
+        <NuxtLink :to="'/'" :class="`${className}__link`"> Каталог </NuxtLink>
         <NuxtLink :to="'/cart'" :class="`${className}__link ${className}__link--cart`">
           Корзина
           <span v-if="cartStore.totalItems > 0" :class="`${className}__cart-count`">
@@ -32,7 +28,7 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
-$class-name: "header";
+$class-name: 'header';
 
 .#{$class-name} {
   position: sticky;

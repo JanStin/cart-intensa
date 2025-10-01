@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCartStore } from '@/entities/cart/model/cart.store';
 
-const className = "cart-summary";
+const className = 'cart-summary';
 const cartStore = useCartStore();
 
 const handleClearCart = () => {
@@ -26,11 +26,18 @@ const handleClearCart = () => {
     </div>
 
     <div :class="`${className}__actions`">
-      <button v-if="cartStore.totalItems > 0" @click="handleClearCart" :class="`${className}__button`">
+      <button
+        v-if="cartStore.totalItems > 0"
+        :class="`${className}__button`"
+        @click="handleClearCart"
+      >
         Очистить корзину
       </button>
 
-      <button v-if="cartStore.totalItems > 0" :class="`${className}__button ${className}__button--primary`">
+      <button
+        v-if="cartStore.totalItems > 0"
+        :class="`${className}__button ${className}__button--primary`"
+      >
         Оформить заказ
       </button>
     </div>
@@ -38,7 +45,7 @@ const handleClearCart = () => {
 </template>
 
 <style lang="scss">
-$class-name: "cart-summary";
+$class-name: 'cart-summary';
 
 .#{$class-name} {
   padding: 15px;
